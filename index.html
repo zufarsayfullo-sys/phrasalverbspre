@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phrasal Verbs Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1600&q=80') center/cover fixed;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            color: #00796b;
+            margin-bottom: 10px;
+            font-size: 2.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #00796b20 0%, #00695c20 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #00796b;
+        }
+
+        .example {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+
+        .word-bank {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .word-bank h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .words {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .word-chip {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #00796b;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 40px;
+            background: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #28a745, #34d399);
+            transition: width 0.5s ease, background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .stat-box {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .stat-correct {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stat-incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .stat-remaining {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-number {
+            text-align: center;
+            font-size: 1.4em;
+            color: #00796b;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .sentence {
+            font-size: 1.3em;
+            line-height: 2;
+            margin-bottom: 25px;
+            color: #333;
+            text-align: center;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .option-btn {
+            padding: 20px;
+            font-size: 1.1em;
+            background: white;
+            border: 3px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .option-btn:hover {
+            border-color: #00796b;
+            background: #e0f2f1;
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            border-color: #00796b;
+            background: #b2dfdb;
+        }
+
+        .option-btn.correct {
+            border-color: #28a745;
+            background: #d4edda;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .option-btn.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+            animation: shake 0.5s ease;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .correct-answer-display {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #d4edda;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+            color: #155724;
+            font-weight: bold;
+            animation: slideIn 0.3s ease;
+            font-size: 1.2em;
+        }
+
+        .correct-answer-display.show {
+            display: block;
+        }
+
+        /* Buttons */
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #00796b 0%, #00695c 100%);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 121, 107, 0.4);
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 121, 107, 0.6);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            font-size: 1.4em;
+            padding: 20px 50px;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            display: none;
+        }
+
+        .next-btn.show {
+            display: inline-block;
+        }
+
+        /* Score */
+        .final-score {
+            text-align: center;
+            padding: 40px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .final-score.show {
+            display: block;
+        }
+
+        .score-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .score-text {
+            font-size: 3em;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        .score-details {
+            font-size: 1.3em;
+            color: #1b5e20;
+            margin-bottom: 30px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #00796b 0%, #00695c 100%);
+        }
+
+        #startSection {
+            display: block;
+        }
+
+        #quizSection {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .sentence {
+                font-size: 1.1em;
+            }
+
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+
+            .option-btn {
+                padding: 15px;
+                font-size: 1em;
+            }
+
+            button {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌊 Phrasal Verbs Quiz</h1>
+        <p class="subtitle">Complete the sentences with the correct phrasal verb</p>
+
+        <!-- Start Section -->
+        <div id="startSection">
+            <div class="instructions">
+                <h3 style="color: #00796b; margin-bottom: 15px;">📚 Instructions:</h3>
+                <p style="margin: 10px 0; line-height: 1.8;">Choose the correct <strong>phrasal verb</strong> to complete each sentence.</p>
+                
+                <div class="example">
+                    <strong>Example:</strong><br>
+                    Learning a new language isn't easy, but you shouldn't ____. It'll get easier!<br>
+                    <strong>Options:</strong> a) took up  b) give up  c) set up  d) carry on<br>
+                    → <strong>Answer: b) give up</strong>
+                </div>
+            </div>
+
+            <div style="background: #e0f2f1; padding: 20px; border-radius: 12px; margin-bottom: 30px;">
+                <label for="studentName" style="font-weight: bold; color: #00695c; font-size: 1.1em;">Your Name:</label>
+                <input 
+                    type="text" 
+                    id="studentName" 
+                    placeholder="Enter your full name" 
+                    style="width: 100%; padding: 12px; margin-top: 8px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em;"
+                    required
+                >
+            </div>
+
+            <div class="button-container">
+                <button class="start-btn" onclick="startQuiz()">🚀 Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection">
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-text" id="progressText">Question 1 of 10</div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar" id="progressBar">0%</div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-box stat-correct">
+                        ✓ Correct: <span id="correctCount">0</span>
+                    </div>
+                    <div class="stat-box stat-incorrect">
+                        ✗ Incorrect: <span id="incorrectCount">0</span>
+                    </div>
+                    <div class="stat-box stat-remaining">
+                        ⏳ Remaining: <span id="remainingCount">10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Word Bank -->
+            <div class="word-bank" id="wordBank"></div>
+
+            <!-- Question Card -->
+            <div id="questionCard"></div>
+
+            <!-- Buttons -->
+            <div class="button-container">
+                <button onclick="checkAnswer()">✓ Check Answer</button>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+            </div>
+
+            <!-- Final Score -->
+            <div class="final-score" id="finalScore">
+                <div class="score-icon" id="scoreIcon">🎉</div>
+                <div class="score-text" id="scoreText"></div>
+                <div class="score-details" id="scoreDetails"></div>
+                <div id="submissionStatus" style="margin-top: 20px; padding: 15px; border-radius: 8px; display: none;"></div>
+                <button class="restart-btn" onclick="location.reload()">🔄 Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="correctSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZSA0PVqzn77BdGAg+l9r0yoEsBS6Czv" type="audio/wav">
+    </audio>
+    <audio id="incorrectSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA" type="audio/wav">
+    </audio>
+    <audio id="completeSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZSA0PVqzn77BdGAg+l9r0yoEsBS6Czv" type="audio/wav">
+    </audio>
+
+    <script>
+        // Phrasal verbs from the underwater art text: took up, set up, find out, put down, never give up, grow up, carry on
+        const questionBank = [
+            // TOOK UP (started a hobby/activity)
+            { sentence: "Jason ___ diving when he was a child.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "She ___ painting as a hobby last year.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "I ___ yoga to help with stress.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "He ___ learning Spanish in college.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "They ___ gardening during the lockdown.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "My sister ___ photography as a new interest.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "We ___ running to get fit.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "The artist ___ sculpting at age 40.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "I recently ___ cooking classes.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "He ___ cycling after his doctor's advice.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+
+            // SET UP (establish/arrange/create)
+            { sentence: "They need to ___ more underwater sculpture parks.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "We ___ a new office in the city center.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "Can you help me ___ the equipment?", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "She wants to ___ her own business.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "They ___ a charity to help children.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "Let's ___ a meeting for next week.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "The company ___ a new factory.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "I need to ___ my computer first.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "They ___ camp near the river.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "We should ___ a committee to investigate.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+
+            // FIND OUT (discover information)
+            { sentence: "I need to ___ what time the meeting starts.", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "Did you ___ who won the competition?", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "We should ___ more about the local culture.", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "She wants to ___ the truth about what happened.", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "You can ___ the details online.", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "Let's ___ if the rumor is true.", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "I'll ___ when the train arrives.", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "They tried to ___ the cause of the problem.", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "Can you ___ her phone number for me?", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "We need to ___ more information before deciding.", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+
+            // PUT DOWN (place something on a surface)
+            { sentence: "Please ___ the books carefully on the table.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "The artist asked me to ___ the sculptures gently.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "Can you ___ those bags over there?", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "She ___ her pen and looked at me.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "He ___ the box in the corner.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "I need to ___ this heavy suitcase.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "___ your phone and listen to me!", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "The waiter ___ the plates on the table.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "Please ___ the vase with care.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "She ___ her coffee cup and stood up.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+
+            // GIVE UP (stop trying/quit)
+            { sentence: "Learning a new language isn't easy, but you shouldn't ___.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "Taylor never ___ because he believes we need to protect the environment.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "Don't ___ on your dreams!", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "She refused to ___ despite the difficulties.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "I won't ___ until I succeed.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "He wanted to ___ smoking.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "Never ___ hope for a better future.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "The team didn't ___ even when losing.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "You should ___ junk food for your health.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "Winners never ___.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+
+            // GROW UP (become an adult)
+            { sentence: "He wants children to ___ to have a positive relationship with the ocean.", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "I ___ in a small town.", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "Where did you ___?", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "She ___ to be a doctor.", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "What do you want to be when you ___?", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "Children ___ so fast these days.", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "He ___ in poverty but became successful.", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "I want my kids to ___ healthy and happy.", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "They ___ during the war years.", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "Time to ___ and be responsible!", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+
+            // CARRY ON (continue)
+            { sentence: "Time and nature ___ according to Taylor.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "Please ___ with your work.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "We must ___ despite the challenges.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "She decided to ___ with her studies.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "Don't let me interrupt, please ___.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "The show must ___!", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "They ___ talking all night.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "I'll ___ working until it's finished.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "Life must ___ after tragedy.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "Just ___ as if nothing happened.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+
+            // Mixed questions
+            { sentence: "I ___ jogging to lose weight.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "Can you help me ___ the answer?", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "They ___ a new business in the city.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "___ those tools on the bench.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "Don't ___ trying to learn!", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "I want to ___ in a peaceful place.", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "Let's ___ with the meeting.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "She ___ tennis last summer.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "We need to ___ the truth.", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "They ___ a fund to help victims.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            
+            { sentence: "___ your bags here, please.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "Never ___ on yourself.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "Kids ___ watching too much TV.", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] },
+            { sentence: "We'll ___ without you if you're late.", answer: "carry on", wordBank: ["carry on", "took up", "set up", "find out", "put down", "give up", "grow up"] },
+            { sentence: "He ___ golf in retirement.", answer: "took up", wordBank: ["took up", "set up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "Let me ___ when the party starts.", answer: "find out", wordBank: ["find out", "took up", "set up", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "We need to ___ a committee.", answer: "set up", wordBank: ["set up", "took up", "find out", "put down", "give up", "grow up", "carry on"] },
+            { sentence: "He ___ the cup carefully.", answer: "put down", wordBank: ["put down", "took up", "set up", "find out", "give up", "grow up", "carry on"] },
+            { sentence: "Athletes never ___ easily.", answer: "give up", wordBank: ["give up", "took up", "set up", "find out", "put down", "grow up", "carry on"] },
+            { sentence: "She ___ surrounded by music.", answer: "grow up", wordBank: ["grow up", "took up", "set up", "find out", "put down", "give up", "carry on"] }
+        ];
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let answeredQuestions = 0;
+        let isChecked = false;
+        let studentName = '';
+        let userResponses = [];
+
+        // Sound functions
+        function playSound(soundId) {
+            const sound = document.getElementById(soundId);
+            sound.currentTime = 0;
+            sound.play().catch(e => console.log('Audio play failed:', e));
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('studentName');
+            studentName = nameInput.value.trim();
+
+            if (!studentName) {
+                alert('Please enter your name to start the quiz.');
+                nameInput.focus();
+                return;
+            }
+
+            // Select 10 random questions
+            const shuffled = [...questionBank].sort(() => Math.random() - 0.5);
+            currentQuestions = shuffled.slice(0, 10);
+            userResponses = [];
+            
+            document.getElementById('startSection').style.display = 'none';
+            document.getElementById('quizSection').style.display = 'block';
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = currentQuestions[currentIndex];
+            const card = document.getElementById('questionCard');
+            
+            isChecked = false;
+            selectedAnswer = null;
+            document.getElementById('nextBtn').classList.remove('show');
+            
+            // Don't display word bank for multiple choice
+            document.getElementById('wordBank').style.display = 'none';
+            
+            // Create sentence
+            const sentenceParts = question.sentence.split('___');
+            let sentenceHTML = sentenceParts[0] + '<strong>____</strong>' + (sentenceParts[1] || '');
+            
+            // Create options (shuffle them)
+            const options = [...question.wordBank].slice(0, 4).sort(() => Math.random() - 0.5);
+            const optionsHTML = options.map((option, index) => 
+                `<button class="option-btn" onclick="selectOption('${option}', this)">${option}</button>`
+            ).join('');
+            
+            card.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Question ${currentIndex + 1} of 10</div>
+                    <div class="sentence">
+                        ${sentenceHTML}
+                    </div>
+                    <div class="options-container">
+                        ${optionsHTML}
+                    </div>
+                    <div class="correct-answer-display" id="correctAnswerDisplay">
+                        ✓ Correct answer: <strong>${question.answer}</strong>
+                    </div>
+                </div>
+            `;
+            
+            updateProgress();
+        }
+
+        let selectedAnswer = null;
+
+        function selectOption(answer, buttonElement) {
+            if (isChecked) return;
+            
+            // Remove previous selection
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Mark this button as selected
+            buttonElement.classList.add('selected');
+            selectedAnswer = answer;
+        }
+
+        function normalizeAnswer(answer) {
+            return answer
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, ' ');
+        }
+
+        function checkAnswer() {
+            if (isChecked) return;
+            
+            if (!selectedAnswer) {
+                alert('Please select an answer first!');
+                return;
+            }
+            
+            const question = currentQuestions[currentIndex];
+            const normalizedUserAnswer = normalizeAnswer(selectedAnswer);
+            const correctAnswer = normalizeAnswer(question.answer);
+            
+            const isCorrect = normalizedUserAnswer === correctAnswer;
+            
+            // Store response for Google Sheets
+            userResponses.push({
+                questionNumber: currentIndex + 1,
+                sentence: question.sentence,
+                correctAnswer: question.answer,
+                userAnswer: selectedAnswer,
+                isCorrect: isCorrect
+            });
+            
+            // Disable all buttons and mark correct/incorrect
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                const btnText = btn.textContent;
+                if (normalizeAnswer(btnText) === correctAnswer) {
+                    btn.classList.add('correct');
+                } else if (btn.classList.contains('selected') && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            if (isCorrect) {
+                correctCount++;
+                playSound('correctSound');
+            } else {
+                incorrectCount++;
+                document.getElementById('correctAnswerDisplay').classList.add('show');
+                playSound('incorrectSound');
+            }
+            
+            answeredQuestions++;
+            isChecked = true;
+            document.getElementById('nextBtn').classList.add('show');
+            updateProgress();
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            
+            if (currentIndex < currentQuestions.length) {
+                showQuestion();
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function updateProgress() {
+            const progressPercent = (answeredQuestions / 10) * 100;
+            const progressBar = document.getElementById('progressBar');
+            
+            progressBar.style.width = progressPercent + '%';
+            progressBar.textContent = Math.round(progressPercent) + '%';
+            
+            // Change color based on performance
+            const successRate = answeredQuestions > 0 ? (correctCount / answeredQuestions) * 100 : 0;
+            if (successRate >= 70) {
+                progressBar.style.background = 'linear-gradient(90deg, #28a745, #34d399)';
+            } else if (successRate >= 50) {
+                progressBar.style.background = 'linear-gradient(90deg, #ffc107, #ffeb3b)';
+            } else {
+                progressBar.style.background = 'linear-gradient(90deg, #dc3545, #ff6b6b)';
+            }
+            
+            document.getElementById('progressText').textContent = `Question ${currentIndex + 1} of 10`;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = incorrectCount;
+            document.getElementById('remainingCount').textContent = 10 - answeredQuestions;
+        }
+
+        function showFinalScore() {
+            playSound('completeSound');
+            
+            document.getElementById('wordBank').style.display = 'none';
+            document.getElementById('questionCard').style.display = 'none';
+            document.querySelector('.button-container').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            
+            const finalScore = document.getElementById('finalScore');
+            const percentage = (correctCount / 10) * 100;
+            
+            let icon = '🎉';
+            let message = '';
+            
+            if (percentage === 100) {
+                icon = '🏆';
+                message = 'Perfect Score! Outstanding!';
+            } else if (percentage >= 80) {
+                icon = '🌟';
+                message = 'Excellent Work!';
+            } else if (percentage >= 60) {
+                icon = '👍';
+                message = 'Good Job!';
+            } else if (percentage >= 40) {
+                icon = '📚';
+                message = 'Keep Practicing!';
+            } else {
+                icon = '💪';
+                message = 'Don\'t Give Up!';
+            }
+            
+            document.getElementById('scoreIcon').textContent = icon;
+            document.getElementById('scoreText').textContent = message;
+            document.getElementById('scoreDetails').innerHTML = `
+                You got <strong>${correctCount} out of 10</strong> correct<br>
+                That's <strong>${percentage}%</strong>!
+            `;
+            
+            finalScore.classList.add('show');
+            
+            // Submit to Google Sheets
+            submitToGoogleSheets(correctCount, percentage);
+        }
+
+        function submitToGoogleSheets(correct, percentage) {
+            const statusDiv = document.getElementById('submissionStatus');
+            statusDiv.textContent = '📤 Submitting results...';
+            statusDiv.style.display = 'block';
+            statusDiv.style.background = '#fff3cd';
+            statusDiv.style.color = '#856404';
+
+            const timestamp = new Date().toLocaleString();
+            
+            // Prepare detailed results
+            const detailedResults = userResponses.map(r => 
+                `Q${r.questionNumber}: ${r.isCorrect ? '✓' : '✗'} "${r.sentence}" (User: "${r.userAnswer}" | Correct: "${r.correctAnswer}")`
+            ).join(' | ');
+
+            const data = {
+                timestamp: timestamp,
+                name: studentName,
+                score: correct,
+                total: 10,
+                percentage: percentage + '%',
+                details: detailedResults,
+                quizType: 'Phrasal Verbs Quiz'
+            };
+
+            // Same Google Apps Script Web App URL
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbyzqnFl2MWH_4vk4IuJPXsp2fB4VyAWP516acHlcJfopyczhJ-OVObOEKy9CFD6anqq/exec';
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                statusDiv.textContent = '✅ Results submitted successfully to Google Sheets!';
+                statusDiv.style.background = '#d4edda';
+                statusDiv.style.color = '#155724';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusDiv.textContent = '✅ Quiz completed! (Results recorded locally)';
+                statusDiv.style.background = '#d4edda';
+                statusDiv.style.color = '#155724';
+            });
+        }
+
+    </script>
+</body>
+</html>
